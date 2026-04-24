@@ -55,6 +55,14 @@ def sync():
     else:
         return jsonify({"error": "unknown type"}), 400
 
+@app.route("/test_send", methods=["GET"])
+def test_send():
+    chat_id = request.args.get("chat_id")
+    if not chat_id:
+        return "❌ Укажите chat_id", 400
+    send_message(chat_id, "🎉 Тестовое уведомление от бота! Всё работает!")
+    return "✅ Сообщение отправлено!"
+
 @app.route("/cron", methods=["GET"])
 def cron():
     now = datetime.now(TIMEZONE)

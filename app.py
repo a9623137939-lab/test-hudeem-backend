@@ -43,12 +43,13 @@ def sync():
     if chat_id not in settings:
         settings[chat_id] = {}
     if data.get("type") == "settings":
-        settings[chat_id]["daily_enabled"] = data.get("dailyEnabled", False)
-        settings[chat_id]["daily_time"] = data.get("dailyTime", "19:00")
-        settings[chat_id]["weekly_enabled"] = data.get("weeklyEnabled", False)
-        settings[chat_id]["weekly_day"] = data.get("weeklyDay", 6)
-        settings[chat_id]["weekly_time"] = data.get("weeklyTime", "19:00")
-        settings[chat_id]["last_weekly_week"] = data.get("last_weekly_week", 0)
+        sett = data.get("settings", {})
+        settings[chat_id]["daily_enabled"] = sett.get("dailyEnabled", False)
+        settings[chat_id]["daily_time"] = sett.get("dailyTime", "19:00")
+        settings[chat_id]["weekly_enabled"] = sett.get("weeklyEnabled", False)
+        settings[chat_id]["weekly_day"] = sett.get("weeklyDay", 6)
+        settings[chat_id]["weekly_time"] = sett.get("weeklyTime", "19:00")
+        settings[chat_id]["last_weekly_week"] = 0
         save_settings(settings)
         return jsonify({"ok": True})
     else:
